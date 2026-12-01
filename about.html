@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,6 @@
   <title>About VeloAxis | Nigerian Technology Company</title>
 
   <meta name="description" content="Discover VeloAxis, a Nigerian technology company building practical software, customer management, business communication and automation solutions.">
-
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://veloaxis.com.ng/about.html">
 
@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="/veloaxis-favicon.png">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloAxis">
   <meta property="og:title" content="About VeloAxis | Useful Technology. Real-World Impact.">
   <meta property="og:description" content="Learn about VeloAxis, our mission, leadership and practical technology solutions for businesses.">
   <meta property="og:url" content="https://veloaxis.com.ng/about.html">
@@ -26,6 +27,44 @@
   <meta name="twitter:title" content="About VeloAxis">
   <meta name="twitter:description" content="A Nigerian technology company building useful digital solutions.">
   <meta name="twitter:image" content="https://veloaxis.com.ng/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://veloaxis.com.ng/#organization",
+        "name": "VeloAxis",
+        "url": "https://veloaxis.com.ng/",
+        "description": "VeloAxis is a Nigerian technology company focused on software development, customer management, business communication and automation.",
+        "email": "velosmstexthub@gmail.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Anadi Philips Onyekachi",
+          "jobTitle": "Founder and CEO"
+        },
+        "knowsAbout": [
+          "Software development",
+          "Customer relationship management",
+          "Business communication",
+          "Business automation",
+          "Digital business solutions"
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://veloaxis.com.ng/about.html#webpage",
+        "url": "https://veloaxis.com.ng/about.html",
+        "name": "About VeloAxis",
+        "description": "Learn about VeloAxis, its mission, leadership and technology solutions.",
+        "about": {
+          "@id": "https://veloaxis.com.ng/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -42,6 +81,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -67,8 +110,12 @@
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       border-bottom: 1px solid var(--line);
-      background: #090a0c;
+      background: rgba(9,10,12,.96);
+      backdrop-filter: blur(12px);
     }
 
     .nav {
@@ -97,10 +144,12 @@
       font-size: .92rem;
     }
 
-    .navlinks a:hover {
+    .navlinks a:hover,
+    .navlinks a.active {
       color: white;
     }
 
+    .navcta,
     .button {
       display: inline-flex;
       align-items: center;
@@ -112,12 +161,30 @@
       color: #111318;
       font-weight: 750;
       font-size: .9rem;
+      transition: .2s;
+    }
+
+    .navcta:hover,
+    .button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
     }
 
     .button.secondary {
       background: transparent;
       color: white;
       border-color: #69717d;
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: white;
+      border-radius: 5px;
+      padding: 8px 11px;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
     .hero {
@@ -278,6 +345,14 @@
       text-decoration: underline;
     }
 
+    .contact-panel .button {
+      display: inline-flex;
+      background: #101318;
+      color: #f4f6f8;
+      border-color: #101318;
+      text-decoration: none;
+    }
+
     footer {
       padding: 28px 0;
       border-top: 1px solid var(--line);
@@ -297,10 +372,41 @@
       letter-spacing: .12em;
     }
 
-    @media(max-width: 750px) {
+    .foot-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a:hover {
+      color: white;
+    }
+
+    @media(max-width: 800px) {
       .navlinks {
-        gap: 13px;
-        font-size: .82rem;
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px 22px;
+        background: #0c0e11;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .navlinks.open {
+        display: flex;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .navcta {
+        display: none;
       }
 
       .split {
@@ -327,12 +433,7 @@
       }
 
       .navlinks {
-        gap: 10px;
-        font-size: .75rem;
-      }
-
-      .navlinks a:nth-child(3) {
-        display: none;
+        top: 65px;
       }
 
       section {
@@ -347,46 +448,12 @@
       .contact-panel {
         padding: 24px;
       }
+
+      .foot {
+        flex-direction: column;
+      }
     }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://veloaxis.com.ng/#organization",
-        "name": "VeloAxis",
-        "url": "https://veloaxis.com.ng/",
-        "description": "VeloAxis is a Nigerian technology company focused on software development, customer management, business communication and automation.",
-        "email": "velosmstexthub@gmail.com",
-        "founder": {
-          "@type": "Person",
-          "name": "Anadi Philips Onyekachi",
-          "jobTitle": "Founder and CEO"
-        },
-        "knowsAbout": [
-          "Software development",
-          "Customer relationship management",
-          "Business communication",
-          "Business automation",
-          "Digital business solutions"
-        ]
-      },
-      {
-        "@type": "AboutPage",
-        "@id": "https://veloaxis.com.ng/about.html#webpage",
-        "url": "https://veloaxis.com.ng/about.html",
-        "name": "About VeloAxis",
-        "description": "Learn about VeloAxis, its mission, leadership and technology solutions.",
-        "about": {
-          "@id": "https://veloaxis.com.ng/#organization"
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 
 <body>
@@ -398,12 +465,23 @@
         VELO<span>AXIS</span>
       </a>
 
-      <nav class="navlinks" aria-label="Main navigation">
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/about.html">About</a>
+        <a href="/about.html" class="active">About</a>
         <a href="/#solutions">Solutions</a>
+        <a href="/faq.html">FAQ</a>
         <a href="/#contact">Contact</a>
       </nav>
+
+      <a class="navcta" href="/#solutions">Explore VeloAxis</a>
+
+      <button
+        class="menu"
+        id="menuBtn"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navlinks"
+      >☰</button>
     </div>
   </header>
 
@@ -533,8 +611,12 @@
           </p>
 
           <div class="actions">
-            <a class="button" href="https://velosmstexthub-prog.github.io/velocrm-app-/"
-               target="_blank" rel="noopener noreferrer">
+            <a
+              class="button"
+              href="https://crm.veloaxis.com.ng"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Explore VeloCRM ↗
             </a>
           </div>
@@ -596,7 +678,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="contact">
       <div class="wrap">
         <div class="contact-panel">
           <h2>Let's move business forward.</h2>
@@ -625,14 +707,44 @@
     <div class="wrap foot">
       <div>
         <strong>VELOAXIS</strong>
-        <div>Useful technology. Real-world impact.</div>
+        <div>Useful Technology. Real-World Impact.</div>
+        <div>© 2026 VeloAxis. All rights reserved.</div>
       </div>
 
-      <div>
-        © 2026 VeloAxis. All rights reserved.
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/#solutions">Solutions</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/#contact">Contact</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navlinks.classList.toggle("open");
+
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navlinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navlinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
 </body>
-  </html>
-  
+</html>
