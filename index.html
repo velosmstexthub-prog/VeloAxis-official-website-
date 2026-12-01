@@ -159,9 +159,14 @@
     .contact-panel h2{margin:0 0 9px}
     .contact-panel p{color:#303640;max-width:650px}
     .contact-panel .button{background:#101318;color:#f4f6f8;border-color:#101318;white-space:nowrap}
+    .contact-email{margin-top:10px}
+    .contact-email a{text-decoration:underline;text-underline-offset:3px}
     footer{padding:28px 0;border-top:1px solid var(--line);color:#929aa5;font-size:.84rem}
-    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
     .foot strong{color:#e7eaee;letter-spacing:.12em}
+    .footlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .footlinks a{color:#b8bec7;transition:color .2s}
+    .footlinks a:hover{color:#fff}
 
     @media(max-width:800px){
       .navlinks{display:none;position:absolute;top:74px;left:0;right:0;padding:18px 22px 22px;background:#0c0e11;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:16px}
@@ -174,6 +179,7 @@
       .founder-card{grid-template-columns:1fr}
       .founder-photo{max-width:280px;max-height:380px}
       .contact-panel{align-items:flex-start;flex-direction:column}
+      .foot{align-items:flex-start}
     }
 
     @media(max-width:520px){
@@ -185,6 +191,7 @@
       .hero-note{font-size:.7rem;line-height:1.8}
       .product{padding:23px}
       .contact-panel{padding:27px}
+      .footlinks{gap:13px}
     }
   </style>
 </head>
@@ -201,6 +208,7 @@
         <a href="#leadership">Leadership</a>
         <a href="#solutions">Solutions</a>
         <a href="#roadmap">Our direction</a>
+        <a href="/faq.html">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -248,7 +256,7 @@
 
             <p>Keep important customer information and interactions in one organised place, so relationships don't get lost in the daily rush.</p>
 
-            <a class="button" href="https://velosmstexthub-prog.github.io/velocrm-app-/" target="_blank" rel="noopener noreferrer">Open VeloCRM ↗</a>
+            <a class="button" href="https://crm.veloaxis.com.ng" target="_blank" rel="noopener noreferrer">Open VeloCRM ↗</a>
           </div>
 
           <div class="product-preview" aria-label="Illustrative VeloCRM feature preview">
@@ -399,18 +407,6 @@
         <div class="cards">
           <article class="card">
             <span class="status">Future direction</span>
-            <h3>Business communication</h3>
-            <p>Helping businesses reach customers and maintain meaningful connections.</p>
-          </article>
-
-          <article class="card">
-            <span class="status">Future direction</span>
-            <h3>Business automation</h3>
-            <p>Reducing repetitive tasks and making everyday processes more efficient.</p>
-          </article>
-
-          <article class="card">
-            <span class="status">Future direction</span>
             <h3>Social promotion</h3>
             <p>Making it easier to prepare, organise and manage business content across supported platforms.</p>
           </article>
@@ -432,7 +428,7 @@
           <div class="actions">
             <a class="button" href="mailto:velosmstexthub@gmail.com">Contact VeloAxis ↗</a>
 
-            <a class="button secondary" href="https://velosmstexthub-prog.github.io/velocrm-app-/" target="_blank" rel="noopener noreferrer">Explore VeloCRM ↗</a>
+            <a class="button secondary" href="https://crm.veloaxis.com.ng" target="_blank" rel="noopener noreferrer">Explore VeloCRM ↗</a>
           </div>
         </div>
       </div>
@@ -445,6 +441,14 @@
         <strong>VELOAXIS</strong>
         <div>Useful technology. Real-world impact.</div>
       </div>
+
+      <nav class="footlinks" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
       <div>© <span id="year">2026</span> VeloAxis. All rights reserved.</div>
     </div>
