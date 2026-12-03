@@ -1,128 +1,94 @@
 
-:root {
-  color-scheme: dark;
-  --bg: #08090b;
-  --surface: #141619;
-  --surface-alt: #1c1f23;
-  --text: #f4f5f6;
-  --muted: #a5a9ae;
-  --border: #41464d;
-  --accent: #c0c5cc;
-  --shadow: rgba(0,0,0,.18);
+/* VELOAXIS — LIGHT MODE FINAL COMPONENT FIX */
+
+/* Header and navigation */
+html[data-theme="light"] header {
+  background: rgba(255,255,255,.97) !important;
+  border-bottom: 1px solid #d2d7de !important;
 }
 
-html[data-theme="dark"] {
-  color-scheme: dark;
+html[data-theme="light"] .brand {
+  color: #17191d !important;
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --surface-alt: #e9edf1;
-  --text: #17191d;
-  --muted: #626b75;
-  --border: #d2d7de;
-  --accent: #485563;
-  --shadow: rgba(20,30,40,.07);
+html[data-theme="light"] .brand span {
+  color: #17191d !important;
 }
 
-html, body {
-  background: var(--bg) !important;
-  color: var(--text) !important;
-  transition: background-color .25s ease, color .25s ease;
+html[data-theme="light"] .navlinks {
+  color: #424c58 !important;
 }
 
-body, main, section, article, aside, header, footer, nav,
-div, form, fieldset {
-  border-color: var(--border);
+html[data-theme="light"] .navlinks a:hover {
+  color: #000000 !important;
 }
 
-body {
-  background-color: var(--bg) !important;
-  color: var(--text) !important;
+html[data-theme="light"] .menu {
+  color: #17191d !important;
+  border-color: #cbd1d9 !important;
 }
 
-html[data-theme="light"] body,
-html[data-theme="light"] main,
-html[data-theme="light"] section,
-html[data-theme="light"] article,
-html[data-theme="light"] aside,
-html[data-theme="light"] .card,
-html[data-theme="light"] .feature-card,
-html[data-theme="light"] .faq-item,
-html[data-theme="light"] .box,
-html[data-theme="light"] .panel,
-html[data-theme="light"] .contact,
-html[data-theme="light"] .contact-section,
-html[data-theme="light"] .service-card,
-html[data-theme="light"] .product-card,
-html[data-theme="light"] .content-card,
-html[data-theme="light"] .about-card,
-html[data-theme="light"] .info-card {
-  background-color: var(--surface) !important;
-  color: var(--text) !important;
-  border-color: var(--border) !important;
-  box-shadow: 0 5px 20px var(--shadow);
+/* Homepage VeloCRM feature and all product cards */
+html[data-theme="light"] .product,
+html[data-theme="light"] .product-preview,
+html[data-theme="light"] .card {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #17191d !important;
+  border: 1px solid #d2d7de !important;
 }
 
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .feature-card,
-html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .box,
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .contact,
-html[data-theme="dark"] .contact-section,
-html[data-theme="dark"] .service-card,
-html[data-theme="dark"] .product-card,
-html[data-theme="dark"] .content-card,
-html[data-theme="dark"] .about-card,
-html[data-theme="dark"] .info-card {
-  background-color: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
+html[data-theme="light"] .product h3,
+html[data-theme="light"] .card h3,
+html[data-theme="light"] .preview-head {
+  color: #17191d !important;
 }
 
-h1, h2, h3, h4, h5, h6,
-strong, label, legend {
-  color: var(--text);
+html[data-theme="light"] .product p,
+html[data-theme="light"] .card p,
+html[data-theme="light"] .preview-row {
+  color: #56616d !important;
 }
 
-p, li, small, .muted, .subtitle {
-  color: var(--muted);
+html[data-theme="light"] .preview-row strong {
+  color: #17191d !important;
 }
 
-a {
-  color: var(--accent);
+/* About page founder card */
+html[data-theme="light"] .founder {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #17191d !important;
+  border-color: #d2d7de !important;
 }
 
-input, textarea, select {
-  background-color: var(--surface) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+html[data-theme="light"] .founder h2,
+html[data-theme="light"] .founder h3 {
+  color: #17191d !important;
 }
 
-button, .button, .btn {
-  border-color: var(--border);
+/* FAQ question and answer boxes */
+html[data-theme="light"] details {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #d2d7de !important;
 }
 
-#velo-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 14px;
-  margin: 8px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  z-index: 9999;
+html[data-theme="light"] summary {
+  color: #17191d !important;
 }
 
-#velo-theme-toggle:hover {
-  border-color: var(--accent);
+html[data-theme="light"] summary::after,
+html[data-theme="light"] .faq-group h3 {
+  color: #424c58 !important;
+}
+
+html[data-theme="light"] .answer,
+html[data-theme="light"] .answer a {
+  color: #56616d !important;
+}
+
+/* Footer wordmark */
+html[data-theme="light"] .foot strong {
+  color: #17191d !important;
 }
