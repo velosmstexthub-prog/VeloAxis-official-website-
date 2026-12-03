@@ -1,65 +1,131 @@
-
 (function () {
-  const KEY = "veloaxis-theme";
-  const root = document.documentElement;
+  "use strict";
 
-  const saved = localStorage.getItem(KEY);
-  const preferred = window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
+  const STORAGE_KEY = "veloaxis-theme";
+
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
+  const systemPrefersLight = window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches;
+
+  let currentTheme = savedTheme ||
+    (systemPrefersLight ? "light" : "dark");
 
   function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    localStorage.setItem(KEY, theme);
+    currentTheme = theme;
 
-    const button = document.getElementById("velo-theme-toggle");
-    if (button) {
-      button.textContent = theme === "dark"
-        ? "☀️ Light mode"
-        : "🌙 Dark mode";
-      button.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    document.documentElement.setAttribute("data-theme", theme);
+
+    const themeColor = document.querySelector(
+      'meta[name="theme-color"]'
+    );
+
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        theme === "light" ? "#f5f6f8" : "#08090b"
       );
+    }
+
+    updateToggle();
+  }
+
+  function updateToggle() {
+    const button = document.getElementById("themeToggle");
+
+    if (!button) return;
+
+    const isLight = currentTheme === "light";
+
+    button.innerHTML = isLight
+      ? '<span class="theme-icon">☾</span><span>Dark mode</span>'
+      : '<span class="theme-icon">☀</span><span>Light mode</span>';
+
+    button.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+    button.setAttribute("aria-pressed", String(isLight));
+  }
+
+  function createThemeButton() {
+    if (document.getElementById("themeToggle")) return;
+
+    const nav = document.querySelector(".nav");
+    const menuButton = document.getElementById("menuBtn");
+
+    if (!nav) return;
+
+    const button = document.createElement("button");
+
+    button.id = "themeToggle";
+    button.type = "button";
+    button.className = "theme-toggle";
+
+    button.addEventListener("click", function () {
+      const nextTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+      applyTheme(nextTheme);
+    });
+
+    if (menuButton && menuButton.parentNode === nav) {
+      nav.insertBefore(button, menuButton);
+    } else {
+      nav.appendChild(button);
+    }
+
+    updateToggle();
+  }
+
+  function loadThemeStylesheet() {
+    if (document.getElementById("veloaxis-theme-styles")) return;
+
+    const stylesheet = document.createElement("link");
+
+    stylesheet.id = "veloaxis-theme-styles";
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "/theme.css";
+
+    document.head.appendChild(stylesheet);
+  }
+
+  function addFaqLink() {
+    const navLinks = document.getElementById("navlinks");
+
+    if (!navLinks) return;
+
+    const existingFaq = Array.from(
+      navLinks.querySelectorAll("a")
+    ).some(function (link) {
+      return link.textContent.trim().toLowerCase() === "faq";
+    });
+
+    if (!existingFaq) {
+      const faqLink = document.createElement("a");
+
+      faqLink.href = "#faq";
+      faqLink.textContent = "FAQ";
+
+      navLinks.appendChild(faqLink);
     }
   }
 
-  const stylesheet = document.createElement("link");
-  stylesheet.rel = "stylesheet";
-  stylesheet.href = "/theme.css";
-  document.head.appendChild(stylesheet);
-
-  applyTheme(saved || preferred);
-
-  function addToggle() {
-    if (document.getElementById("velo-theme-toggle")) return;
-
-    const button = document.createElement("button");
-    button.id = "velo-theme-toggle";
-    button.type = "button";
-
-    button.addEventListener("click", function () {
-      const current = root.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
-    const nav = document.querySelector("nav, header");
-    if (nav) {
-      nav.appendChild(button);
-    } else {
-      button.style.position = "fixed";
-      button.style.top = "15px";
-      button.style.right = "15px";
-      document.body.appendChild(button);
-    }
-
-    applyTheme(root.getAttribute("data-theme") || "dark");
+  function initialiseTheme() {
+    applyTheme(currentTheme);
+    loadThemeStylesheet();
+    createThemeButton();
+    addFaqLink();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", addToggle);
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialiseTheme
+    );
   } else {
-    addToggle();
+    initialiseTheme();
   }
+
 })();
